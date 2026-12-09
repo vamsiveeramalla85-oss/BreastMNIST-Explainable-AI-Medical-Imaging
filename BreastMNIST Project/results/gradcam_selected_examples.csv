@@ -1,0 +1,5 @@
+Test_Image_Index,True_Class_ID,True_Label,Predicted_Class_ID,Predicted_Label,Confidence,Classification_Status
+32,1,"normal, benign",1,"normal, benign",0.9999082088470459,Correct
+53,1,"normal, benign",1,"normal, benign",0.9991992115974426,Correct
+149,1,"normal, benign",0,malignant,0.9967170357704163,Incorrect
+76,1,"normal, benign",0,malignant,0.9930446743965149,Incorrect

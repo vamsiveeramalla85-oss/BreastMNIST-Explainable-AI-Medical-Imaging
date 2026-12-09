@@ -1,0 +1,94 @@
+{
+    "project": "BreastMNIST Explainable Breast Ultrasound Classification",
+    "dataset": "BreastMNIST",
+    "task": "binary-class",
+    "official_split_sizes": {
+        "train": 546,
+        "validation": 78,
+        "test": 156
+    },
+    "class_mapping": {
+        "0": "malignant",
+        "1": "normal, benign"
+    },
+    "reproducibility": {
+        "random_seed": 42,
+        "cudnn_deterministic": true,
+        "cudnn_benchmark": false
+    },
+    "preprocessing": {
+        "image_size": 224,
+        "batch_size": 32,
+        "input_channels": 3,
+        "normalization_mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "normalization_std": [
+            0.229,
+            0.224,
+            0.225
+        ],
+        "training_augmentation": "RandomRotation(degrees=10)",
+        "validation_test_augmentation": "Resize, grayscale-to-RGB, normalization"
+    },
+    "training": {
+        "loss": "Weighted CrossEntropyLoss",
+        "optimizer": "AdamW",
+        "weight_decay": 0.0001,
+        "scheduler": "ReduceLROnPlateau",
+        "baseline_epochs_requested": 20,
+        "baseline_epochs_completed": 20,
+        "resnet_head_epochs_requested": 8,
+        "resnet_head_epochs_completed": 8,
+        "resnet_finetune_epochs_requested": 12,
+        "resnet_finetune_epochs_completed": 8
+    },
+    "models": {
+        "baseline": "Custom CNN",
+        "proposed": "ResNet18",
+        "imagenet_pretrained_weights_used": true,
+        "fine_tuned_layers": [
+            "layer4",
+            "fc"
+        ],
+        "frozen_batchnorm_layers_kept_in_eval_mode": true
+    },
+    "test_metrics": [
+        {
+            "Model": "Baseline CNN",
+            "Accuracy": 0.717948717948718,
+            "Precision_macro": 0.6915106951871658,
+            "Recall_macro": 0.7393483709273183,
+            "F1_macro": 0.691089108910891,
+            "ROC_AUC": 0.7955304928989139
+        },
+        {
+            "Model": "ResNet18",
+            "Accuracy": 0.8205128205128205,
+            "Precision_macro": 0.772844827586207,
+            "Recall_macro": 0.7644110275689223,
+            "F1_macro": 0.7683987274655355,
+            "ROC_AUC": 0.8569340016708438
+        }
+    ],
+    "explainability": {
+        "method": "Grad-CAM",
+        "target_layer": "layer4[-1]",
+        "correct_examples": 2,
+        "incorrect_examples": 2,
+        "selected_test_indices": [
+            32,
+            53,
+            149,
+            76
+        ]
+    },
+    "software": {
+        "python": "3.13.16",
+        "pytorch": "2.14.1+cu130",
+        "medmnist": "3.0.2",
+        "device": "cuda"
+    }
+}

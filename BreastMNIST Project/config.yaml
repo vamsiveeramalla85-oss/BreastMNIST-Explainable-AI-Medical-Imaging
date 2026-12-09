@@ -1,0 +1,83 @@
+project:
+  name: BreastMNIST Explainable Classification
+  task: Binary classification
+  framework: PyTorch
+reproducibility:
+  random_seed: 42
+  deterministic_cudnn: true
+dataset:
+  name: BreastMNIST
+  image_size: 224
+  input_channels: 3
+  batch_size: 32
+  split_policy: Official MedMNIST splits
+  splits:
+    train: 546
+    validation: 78
+    test: 156
+preprocessing:
+  resize:
+  - 224
+  - 224
+  grayscale_to_rgb: true
+  normalization_mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  normalization_std:
+  - 0.229
+  - 0.224
+  - 0.225
+  training_augmentation: RandomRotation(degrees=10)
+class_imbalance:
+  loss: Weighted CrossEntropyLoss
+  class_counts_from_training_split_only:
+  - 147
+  - 399
+  class_weights:
+  - 1.8571428060531616
+  - 0.6842105388641357
+optimizer:
+  name: AdamW
+  weight_decay: 0.0001
+  scheduler: ReduceLROnPlateau
+  scheduler_factor: 0.5
+  scheduler_patience: 2
+baseline_cnn:
+  architecture: Custom CNN
+  epochs_requested: 20
+  epochs_completed: 20
+  learning_rate: 0.001
+  early_stopping_patience: 5
+resnet18:
+  architecture: ResNet18
+  imagenet_pretrained_weights_used: true
+  head_training:
+    epochs_requested: 8
+    epochs_completed: 8
+    learning_rate: 0.001
+    backbone_frozen: true
+    frozen_batchnorm_eval: true
+  fine_tuning:
+    epochs_requested: 12
+    epochs_completed: 8
+    learning_rate: 0.0001
+    trainable_layers:
+    - layer4
+    - fc
+    frozen_batchnorm_eval: true
+evaluation:
+  metrics:
+  - Accuracy
+  - Macro Precision
+  - Macro Recall
+  - Macro F1-score
+  - ROC-AUC
+  confusion_matrix: true
+  roc_curve: true
+  classification_report: true
+explainability:
+  method: Grad-CAM
+  target_layer: layer4[-1]
+  correct_examples: 2
+  incorrect_examples: 2
